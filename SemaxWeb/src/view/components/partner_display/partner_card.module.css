@@ -32,6 +32,14 @@
   object-fit: contain;
 }
 
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  color: var(--primary-color-deep);
+}
+
 .partnerName {
   margin: 0 0 8px 0;
   font-size: 1.3rem;

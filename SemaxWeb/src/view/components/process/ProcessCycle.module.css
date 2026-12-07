@@ -1,0 +1,186 @@
+.title {
+    margin: 0 0 clamp(24px, 4vw, 48px);
+}
+
+.cycle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 88px);
+    align-items: center;
+}
+
+/* ---------- Ring ---------- */
+.ring {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    aspect-ratio: 1;
+}
+
+.ring svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.track {
+    fill: none;
+    stroke: rgba(61, 78, 80, 0.08);
+    stroke-width: 22;
+}
+
+.arc {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 22;
+    stroke-linecap: round;
+    opacity: 0.32;
+    transition: opacity 0.4s ease;
+}
+
+.arc.on {
+    opacity: 1;
+}
+
+.core {
+    fill: var(--primary-color-deep);
+}
+
+.coreText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 38%;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1rem, 2.2vw, 1.35rem);
+    line-height: 1.2;
+    color: #FFFFFF;
+}
+
+.pill {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 8px 18px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--h-color);
+    background: var(--accent-color-clean);
+    border: 1.5px solid rgba(61, 78, 80, 0.15);
+    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+
+.pillOn {
+    z-index: 1;
+    background: var(--c);
+    border-color: var(--c);
+}
+
+/* Dark segments get light text on their pill */
+.pillOn:nth-of-type(2) {
+    color: #FFFFFF;
+}
+
+/* ---------- Step list ---------- */
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    width: 100%;
+    padding: 20px 22px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    font: inherit;
+    font-size: 1.05rem;
+    text-align: left;
+    color: var(--accent-color-neutral);
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.item strong {
+    color: var(--h-color);
+}
+
+.item:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.itemOn,
+.itemOn:hover {
+    background: var(--accent-color-clean);
+    border-color: rgba(61, 78, 80, 0.12);
+    box-shadow: var(--shadow-soft);
+}
+
+.num {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: var(--c);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--h-color);
+}
+
+.itemOn .num {
+    box-shadow: 0 0 0 3px var(--accent-color-clean), 0 0 0 4px var(--c);
+}
+
+/* Light number on the dark step */
+li:nth-child(2) .num {
+    color: #FFFFFF;
+}
+
+@media (max-width: 900px) {
+    .cycle {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    /* Only the selected step under the ring, so the pinned section fits the screen.
+       Without motion nothing is pinned, so all steps stay visible. */
+    @media (prefers-reduced-motion: no-preference) {
+        .list li:not(.current) {
+            display: none;
+        }
+
+        .item {
+            min-height: 150px;
+        }
+    }
+
+    .ring {
+        max-width: min(340px, 42vh);
+        width: calc(100% - 40px);
+    }
+}
+
+@media (max-width: 480px) {
+    .pill {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+}

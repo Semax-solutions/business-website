@@ -1,64 +1,14 @@
 /* ================= Hero ================= */
 .hero {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 88vh;
+  min-height: 88svh;
   display: flex;
   align-items: center;
   padding: calc(var(--header-height) + 40px) 0 120px;
   overflow: hidden;
-  background: radial-gradient(120% 90% at 20% 10%, #4A7C7E 0%, var(--primary-color-deep) 55%, var(--primary-color-ink) 100%);
+  background: var(--primary-color-deep);
   color: #FFFFFF;
-}
-
-.heroBg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.55;
-}
-
-.blobA {
-  width: 520px;
-  height: 520px;
-  top: -140px;
-  right: -80px;
-  background: var(--primary-color-main);
-}
-
-.blobB {
-  width: 380px;
-  height: 380px;
-  bottom: -120px;
-  left: -60px;
-  background: var(--accent-color-complementary);
-  opacity: 0.3;
-}
-
-.blobC {
-  width: 260px;
-  height: 260px;
-  top: 40%;
-  right: 25%;
-  background: var(--secondary-color-highligts);
-  opacity: 0.28;
-}
-
-.grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
 
 .heroInner {
@@ -72,15 +22,6 @@
   width: 72px;
   height: 72px;
   margin-bottom: 28px;
-}
-
-.heroEyebrow {
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent-color-complementary);
-  margin-bottom: 20px;
 }
 
 .heroTitle {
@@ -104,31 +45,6 @@
   gap: 16px;
 }
 
-.scrollHint {
-  position: absolute;
-  left: 50%;
-  bottom: 36px;
-  display: flex;
-  width: 44px;
-  height: 44px;
-  margin-left: -22px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  animation: bob 2s ease-in-out infinite;
-}
-
-.scrollHint:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
-}
-
 /* ================= Shared ================= */
 .cream {
   background-color: var(--secondary-color-background);
@@ -150,6 +66,12 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+}
+
+/* While a service card is open, the other cards keep their own height instead of stretching */
+.cardGrid:has(> [data-open]) > * {
+  align-self: start;
+  height: auto;
 }
 
 /* ================= Technologies ================= */
@@ -220,7 +142,7 @@
 
 .tagList li {
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-size: 0.85rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: rgba(255, 255, 255, 0.85);
@@ -270,68 +192,6 @@
 
 .featuredParallax img {
   object-position: top left;
-}
-
-/* ================= Process ================= */
-.process {
-  position: relative;
-}
-
-.processLine {
-  position: absolute;
-  top: 7px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: rgba(61, 78, 80, 0.15);
-}
-
-.processLineFill {
-  display: block;
-  height: 100%;
-  background: var(--secondary-color-highligts);
-  transform-origin: left center;
-}
-
-.steps {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-}
-
-.step {
-  position: relative;
-  padding-top: 40px;
-}
-
-.stepDot {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--secondary-color-highligts);
-  box-shadow: 0 0 0 6px rgba(232, 149, 107, 0.2);
-}
-
-.stepNum {
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--primary-color-main);
-}
-
-.step h3 {
-  font-size: 1.4rem;
-  margin: 6px 0 10px;
-}
-
-.step p {
-  margin: 0;
-  color: var(--accent-color-neutral);
 }
 
 /* ================= About ================= */
@@ -384,34 +244,15 @@
     gap: 40px;
   }
 
-  .steps {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 48px;
-  }
-
-  .processLine {
-    display: none;
-  }
 }
 
 @media (max-width: 640px) {
-  .cardGrid,
-  .steps {
+  .cardGrid {
     grid-template-columns: 1fr;
   }
 
   .aboutImage {
     height: 400px;
   }
-
-  .blobA {
-    width: 320px;
-    height: 320px;
-  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .scrollHint {
-    animation: none;
-  }
-}

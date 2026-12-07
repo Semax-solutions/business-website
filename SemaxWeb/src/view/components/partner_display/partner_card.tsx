@@ -1,7 +1,8 @@
 import styles from './partner_card.module.css';
 
 interface PartnerProps {
-    logoUrl: string;
+    /** Without a logo the name is shown as a wordmark in its place. */
+    logoUrl?: string;
     name: string;
     description: string;
     link?: string;
@@ -11,9 +12,11 @@ const PartnerCard = ({ logoUrl, name, description, link }: PartnerProps) => {
     const content = (
         <>
             <div className={styles.logoContainer}>
-                <img src={logoUrl} alt={name + ' logo'} className={styles.logo} />
+                {logoUrl
+                    ? <img src={logoUrl} alt={name + ' logo'} className={styles.logo} />
+                    : <span className={styles.wordmark}>{name}</span>}
             </div>
-            <h3 className={styles.partnerName}>{name}</h3>
+            {logoUrl && <h3 className={styles.partnerName}>{name}</h3>}
             <p className={styles.partnerDescription}>{description}</p>
         </>
     );

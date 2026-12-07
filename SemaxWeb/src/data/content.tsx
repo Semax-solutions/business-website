@@ -10,38 +10,94 @@ export interface Service {
     icon: ReactNode;
     title: string;
     description: string;
+    /** Shown when the card is opened: what you get with this service. */
+    details: string[];
+    /** Optional link to a product page that shows this service in practice. */
+    examples?: { label: string; to: string }[];
+    /** Text of the call to action; it opens an email with the service in the subject. */
+    cta: string;
 }
 
+/* DRAFT: the `details` lists below are a first draft, written from the rest of the site and our
+   own projects. Check that each point matches how we actually work before publishing. */
 export const services: Service[] = [
     {
         icon: <GlobeIcon />,
         title: 'Websites',
         description: 'Fast, responsive and search-friendly websites that represent your brand. From a sharp landing page to a complete company site that is easy to keep up to date.',
+        details: [
+            'A design that fits your brand, on phone, tablet and desktop',
+            'Fast loading and a search-friendly structure',
+            'Content that is easy to keep up to date',
+            'Contact forms and links to the tools you already use',
+        ],
+        cta: 'Plan a website with us',
     },
     {
         icon: <WebAppIcon />,
         title: 'Web applications',
         description: 'Dashboards, portals and platforms that run in the browser. Interactive web apps with live data, user accounts and integrations, like Weatherstation.nu.',
+        details: [
+            'User accounts, roles and secure sign-in',
+            'Live data, charts and dashboards',
+            'Multiple organisations, each with their own data',
+            'Exports, reports and an audit log of every change',
+        ],
+        examples: [
+            { label: 'Weatherstation.nu', to: '/products/weatherstation' },
+            { label: 'Numeto Management', to: '/products/numeto-management' },
+        ],
+        cta: 'Discuss your web app',
     },
     {
         icon: <PhoneIcon />,
         title: 'Native apps',
         description: 'Apps for iOS, Android and desktop that feel at home on every device. Native or cross-platform, depending on what your users and your budget need.',
+        details: [
+            'Apps for iOS, Android and desktop',
+            'Native or cross-platform, based on your users and budget',
+            'An installable web app (PWA) when a full app is not needed',
+            'Connected to your existing systems and data',
+        ],
+        examples: [{ label: 'Numeto Management (PWA)', to: '/products/numeto-management' }],
+        cta: 'Discuss your app idea',
     },
     {
         icon: <PlugIcon />,
         title: 'Data & API integration',
         description: 'Connect your systems through robust APIs, data pipelines and real-time synchronisation, so your data flows to where it is needed.',
+        details: [
+            'APIs that link your systems together',
+            'Data from sensors and devices, straight into your dashboards',
+            'Real-time synchronisation between applications',
+            'Exports in the format your team works with, such as CSV',
+        ],
+        examples: [{ label: 'Numeto Management ↔ Weatherstation.nu', to: '/products/numeto-management' }],
+        cta: 'Connect your systems',
     },
     {
         icon: <CompassIcon />,
         title: 'IT strategy & architecture',
         description: 'Advice on architecture, technology choices and long-term digital strategy. We help you make decisions that still hold up years from now.',
+        details: [
+            'A review of your current systems and how they fit together',
+            'Honest advice on what to build, buy or keep',
+            'Technology choices your team can maintain later',
+            'A clear plan you can act on, step by step',
+        ],
+        cta: 'Ask for advice',
     },
     {
         icon: <ShieldIcon />,
         title: 'Maintenance & support',
         description: 'Monitoring, updates, security patches and performance tuning after launch, so your software keeps running smoothly.',
+        details: [
+            'Monitoring, so problems are spotted early',
+            'Updates and security patches',
+            'Performance tuning as usage grows',
+            'Small improvements and new features after launch',
+        ],
+        cta: 'Talk about support',
     },
 ];
 
@@ -76,7 +132,8 @@ export interface Product {
     slug: string;
     name: string;
     client: string;
-    clientLogo: string;
+    /** Logos shown next to "Built for …"; leave out a company whose logo you don't have yet. */
+    clientLogos: string[];
     tagline: string;
     description: string[];
     features: { title: string; text: string }[];
@@ -90,11 +147,11 @@ export const products: Product[] = [
     {
         slug: 'weatherstation',
         name: 'Weatherstation.nu',
-        client: 'Mierij Meteo',
-        clientLogo: '/Mierij_Meteo.png',
+        client: 'Mierij Meteo & Numeto',
+        clientLogos: ['/Mierij_Meteo.png'],
         tagline: 'A live weather dashboard for professional weather stations: every measurement, warning and trend in one screen.',
         description: [
-            'Mierij Meteo has designed and built professional weather measurement equipment since 1983. Together with them we built Weatherstation.nu: an online platform that brings the measurements from their weather stations to the browser.',
+            'Mierij Meteo has designed and built professional weather measurement equipment since 1983. They place and maintain the weather stations, and their partner Numeto takes care of sales and client relations. For both of them we built Weatherstation.nu: an online platform that brings the measurements from those stations to the browser.',
             'Each organisation gets its own dashboards with live tiles for wind, temperature, humidity and pressure, interactive charts, a rain radar and heat-stress (WBGT) advice. Layouts are fully customisable, and thresholds trigger warnings when conditions change.',
         ],
         features: [
@@ -102,15 +159,46 @@ export const products: Product[] = [
             { title: 'Heat stress (WBGT)', text: 'Wet Bulb Globe Temperature with a colour-coded risk flag and clear work advice for each level.' },
             { title: 'Charts & rain radar', text: 'Interactive charts from 1 hour up to 30 days, next to a live Buienradar rain radar.' },
             { title: 'Warnings & thresholds', text: 'Set your own thresholds and keep a history of every warning that was triggered and resolved.' },
-            { title: 'Custom dashboards', text: 'Multiple organisations and dashboards, each with its own drag-and-drop layout, data export and audit log.' },
+            { title: 'Custom dashboards', text: 'Multiple organisations and dashboards, each with its own drag-and-drop layout and audit log.' },
+            { title: 'Data export', text: 'Build a CSV from any sensors in four steps: pick the sensors, set up the columns, choose a time range and time zone, and check the first rows before exporting. Save the setup as a template for next time.' },
         ],
         tags: ['Web application', 'Real-time data', 'Data visualisation', 'Multi-tenant', 'API integration'],
-        url: 'https://weatherstation.nu',
+        // Public share link of a live dashboard, so visitors can see it without an account
+        url: 'https://weatherstation.nu/share#token=LlhmayPTlxcrAxwTkPboFrB1CgMmwMZ-ysaPzMzNbM8',
         cover: { src: '/products/weatherstation/cover.jpg', alt: 'Weatherstation.nu dashboard with wind compass, wind speed, gust, humidity, temperature, WBGT and pressure tiles', ratio: 1305 / 890 },
         gallery: [
             { src: '/products/weatherstation/charts.jpg', alt: 'Weatherstation.nu wind speed, temperature and WBGT charts', caption: 'Interactive charts', ratio: 1305 / 755 },
+            { src: '/products/weatherstation/export-sensors.jpg', alt: 'Weatherstation.nu export, step 1: picking the sensors to export', caption: 'Export: pick sensors', ratio: 925 / 575 },
+            { src: '/products/weatherstation/export-preview.jpg', alt: 'Weatherstation.nu export, step 4: preview of the first CSV rows', caption: 'Export: CSV preview', ratio: 925 / 715 },
             { src: '/products/weatherstation/mobile.jpg', alt: 'Weatherstation.nu dashboard on a phone', caption: 'On mobile', ratio: 585 / 1266 },
             { src: '/products/weatherstation/mobile-charts.jpg', alt: 'Weatherstation.nu WBGT, pressure and wind speed chart on a phone', caption: 'Charts on mobile', ratio: 585 / 1266 },
+        ],
+    },
+    {
+        slug: 'numeto-management',
+        name: 'Numeto Management',
+        client: 'Mierij Meteo & Numeto',
+        clientLogos: ['/Mierij_Meteo.png'],
+        tagline: 'A management tool for sensor equipment in the field: which sensors and dataloggers are where, for which company, and where their data goes.',
+        description: [
+            'Mierij Meteo and Numeto have sensors, dataloggers and displays running at locations for many different companies. Mierij Meteo places and maintains the equipment, Numeto handles sales and client relations. Numeto Management keeps track of all of it: every location on a map, every device by serial number, and where each measurement ends up.',
+            'It is linked to Weatherstation.nu, so every datalogger shows its live data and status right in the app. Field visits, sensor replacements and maintenance due dates are planned and recorded in the same place.',
+        ],
+        features: [
+            { title: 'Map of all locations', text: 'Every location on one map, nearby locations grouped together, and problem locations highlighted by their Weatherstation status.' },
+            { title: 'Location viewer', text: 'Each location as a diagram: its sensors, dataloggers and displays, and the company systems their data flows to.' },
+            { title: 'Equipment by serial number', text: 'Sensors and dataloggers in the field or in storage, with moves and a full placement history.' },
+            { title: 'Maintenance planning', text: 'Replacement intervals per product and due dates per sensor, so it is clear which locations need a visit next.' },
+            { title: 'Visit reports', text: 'On site, scanning the NFC tag opens the visit form for that location. Record a reading and a note per sensor, mark sensors as replaced, add photos and the work done. The report is saved as a page and a PDF, and replaced sensors are updated in the equipment list straight away.' },
+            { title: 'Product catalog', text: 'Products and their variants with the measurements they provide, used across the forms, views and the Weatherstation link.' },
+        ],
+        tags: ['Web application', 'Asset management', 'Maps', 'API integration', 'PWA'],
+        url: 'https://numeto-management.nl',
+        cover: { src: '/products/numeto-management/cover.jpg', alt: 'Numeto Management map with sensor locations in the Netherlands', ratio: 1555 / 779 },
+        gallery: [
+            { src: '/products/numeto-management/viewer.jpg', alt: 'Numeto Management location viewer: stations with their sensors and dataloggers, linked to Weatherstation.nu', caption: 'Location viewer', ratio: 1555 / 779 },
+            { src: '/products/numeto-management/dataloggers.jpg', alt: 'Numeto Management datalogger list with location, destination and Weatherstation status', caption: 'Dataloggers', ratio: 1000 / 500 },
+            { src: '/products/numeto-management/visit-report.jpg', alt: 'Numeto Management visit form with a reading and note per sensor', caption: 'Visit form', ratio: 550 / 739 },
         ],
     },
 ];

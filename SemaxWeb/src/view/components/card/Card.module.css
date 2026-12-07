@@ -4,74 +4,35 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 32px;
+    padding: 28px;
     border-radius: var(--radius-md);
     background-color: var(--accent-color-clean);
-    border: 1px solid rgba(61, 78, 80, 0.08);
-    box-shadow: var(--shadow-soft);
-    overflow: hidden;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-/* Teal wash that slides up on hover */
-.card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(160deg, rgba(95, 158, 160, 0.10), rgba(95, 158, 160, 0));
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    pointer-events: none;
+    border: 1px solid rgba(61, 78, 80, 0.12);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-lift);
+    border-color: var(--primary-color-main);
 }
 
-.card:hover::before {
-    opacity: 1;
-}
-
-.top {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 24px;
+.open {
+    border-color: var(--primary-color-main);
+    box-shadow: var(--shadow-soft);
 }
 
 .icon {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
     color: var(--primary-color-header);
-    background-color: rgba(95, 158, 160, 0.12);
-    transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
+    margin-bottom: 20px;
 }
 
 .icon svg {
-    width: 28px;
-    height: 28px;
-}
-
-.card:hover .icon {
-    color: var(--accent-color-clean);
-    background-color: var(--primary-color-main);
-    transform: rotate(-6deg) scale(1.05);
-}
-
-.index {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: rgba(61, 78, 80, 0.35);
+    width: 26px;
+    height: 26px;
 }
 
 .title {
+    width: 100%;
     font-size: 1.3rem;
     margin: 0 0 10px 0;
     color: var(--secondary-color-text);
@@ -80,4 +41,148 @@
 .description {
     color: var(--accent-color-neutral);
     margin: 0;
+}
+
+/* ---------- Expandable ---------- */
+.toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Stretch the button over the whole card so a click anywhere opens it */
+.toggle::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.toggle:focus-visible {
+    outline: none;
+}
+
+.toggle:focus-visible::after {
+    outline: 3px solid var(--secondary-color-highligts);
+    outline-offset: 3px;
+}
+
+/* A plus that turns into a cross when open */
+.plus {
+    position: relative;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(61, 78, 80, 0.2);
+    transition: transform 0.3s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.plus::before,
+.plus::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    margin: -1px 0 0 -6px;
+    border-radius: 1px;
+    background: var(--primary-color-header);
+}
+
+.plus::after {
+    transform: rotate(90deg);
+}
+
+.card:hover .plus {
+    border-color: var(--primary-color-main);
+}
+
+.open .plus {
+    transform: rotate(45deg);
+    background: var(--primary-color-main);
+    border-color: var(--primary-color-main);
+}
+
+.open .plus::before,
+.open .plus::after {
+    background: #FFFFFF;
+}
+
+/* Smooth open/close: grid rows animate from 0fr to 1fr */
+.panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    width: 100%;
+    transition: grid-template-rows 0.35s ease;
+}
+
+.open .panel {
+    grid-template-rows: 1fr;
+}
+
+.panelInner {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.details {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 20px 0 0;
+    border-top: 1px solid rgba(61, 78, 80, 0.12);
+    display: grid;
+    gap: 10px;
+}
+
+.details li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    color: var(--secondary-color-text);
+}
+
+.details svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    color: var(--primary-color-main);
+}
+
+.examples {
+    margin: 16px 0 0;
+    font-size: 0.95rem;
+    color: var(--accent-color-neutral);
+}
+
+.examples a {
+    font-weight: 600;
+    color: var(--primary-color-header);
+    border-bottom: 1px solid currentColor;
+}
+
+.cta {
+    margin-top: 20px;
+    font-size: 0.95rem;
+    padding: 12px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel,
+    .plus {
+        transition: none;
+    }
 }

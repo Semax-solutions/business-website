@@ -10,7 +10,6 @@ const CtaBanner = ({ title, text }: CtaBannerProps) => (
     <section className="section">
         <div className="wrap">
             <div className={classes.banner} data-reveal>
-                <div className={classes.glow} aria-hidden="true" />
                 <div className={classes.content}>
                     <h2 className={classes.title}>{title}</h2>
                     <p className={classes.text}>{text}</p>
