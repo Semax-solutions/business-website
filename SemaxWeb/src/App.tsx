@@ -4,6 +4,7 @@ import ProductsPage from './view/page/ProductsPage'
 import ProductDetailPage from './view/page/ProductDetailPage'
 import Header from './view/components/header/Header'
 import Footer from './view/components/footer/Footer'
+import ScrollBar from './view/components/scrollbar/ScrollBar'
 
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
           <Route path='/products/:slug' element={<ProductDetailPage />} />
         </Routes>
       <Footer/>
+      <ScrollBar/>
     </>
   )
 }
