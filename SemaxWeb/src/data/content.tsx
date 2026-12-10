@@ -136,6 +136,10 @@ export interface Product {
     clientLogos: string[];
     tagline: string;
     description: string[];
+    /** Optional "How it works" steps, shown as a numbered row. */
+    steps?: string[];
+    /** Optional image-and-text blocks, shown alternating left and right. */
+    highlights?: { title: string; text: string; image: ProductImage }[];
     features: { title: string; text: string }[];
     tags: string[];
     url: string;
@@ -152,7 +156,30 @@ export const products: Product[] = [
         tagline: 'A live weather dashboard for professional weather stations: every measurement, warning and trend in one screen.',
         description: [
             'Mierij Meteo has designed and built professional weather measurement equipment since 1983. They place and maintain the weather stations, and their partner Numeto takes care of sales and client relations. For both of them we built Weatherstation.nu: an online platform that brings the measurements from those stations to the browser.',
-            'Each organisation gets its own dashboards with live tiles for wind, temperature, humidity and pressure, interactive charts, a rain radar and heat-stress (WBGT) advice. Layouts are fully customisable, and thresholds trigger warnings when conditions change.',
+            'It is made for companies that have a professional weather station on their own site and need to keep an eye on the environment while they work. A forecast for the nearest town is not enough when you have to decide whether it is still safe to work outside in strong wind or heat. Weatherstation.nu shows the real measurements at your own location, right now.',
+        ],
+        steps: [
+            'The weather station on your site measures the weather.',
+            'The station sends its measurements to Weatherstation.nu.',
+            'You get a public dashboard link to share. where you can see the live measurements!',
+            'When the measurements exceed one of your thresholds, you get a warning.',
+        ],
+        highlights: [
+            {
+                title: 'Your own dashboard',
+                text: 'Each organisation has its own private space with its own dashboards and data. Drag and drop tiles for wind, temperature, humidity, pressure and heat stress into the layout that suits you, and switch units per tile: one person reads wind in m/s, another in Beaufort. Charts show the last hour up to the last 30 days, with a live rain radar right next to your own measurements.',
+                image: { src: '/products/weatherstation/charts.jpg', alt: 'Weatherstation.nu wind speed, temperature and WBGT charts', ratio: 1305 / 755 },
+            },
+            {
+                title: 'Built for working safely',
+                text: 'The heat-stress tile shows the Wet Bulb Globe Temperature (WBGT) and shows a simple colour with your work advice for each level. Set your own thresholds, such as "WBGT above 28°C", and get a warning when workconditions change. Every warning that was triggered and resolved is kept in a history.',
+                image: { src: '/products/weatherstation/mobile-charts.jpg', alt: 'Weatherstation.nu WBGT, pressure and wind speed chart on a phone', ratio: 585 / 1266 },
+            },
+            {
+                title: 'Your data, wherever you need it',
+                text: 'The export builds a CSV file in four steps, ready for Excel or your own analysis, and the setup can be saved as a template. Dashboards can be shared through a public link, so people without an account can follow along. Weatherstation.nu is also linked to Numeto Management, where every datalogger in the field shows its live data and status. So we can act quicker on weather your sensors are operating as expected.',
+                image: { src: '/products/weatherstation/export-preview.jpg', alt: 'Weatherstation.nu export, step 4: preview of the first CSV rows', ratio: 925 / 715 },
+            },
         ],
         features: [
             { title: 'Live measurements', text: 'Wind direction and speed, gusts, temperature, humidity and pressure, with units you can switch per tile (m/s, km/h, Beaufort, °C/°F, hPa and more).' },
@@ -167,11 +194,9 @@ export const products: Product[] = [
         url: 'https://weatherstation.nu/share#token=LlhmayPTlxcrAxwTkPboFrB1CgMmwMZ-ysaPzMzNbM8',
         cover: { src: '/products/weatherstation/cover.jpg', alt: 'Weatherstation.nu dashboard with wind compass, wind speed, gust, humidity, temperature, WBGT and pressure tiles', ratio: 1305 / 890 },
         gallery: [
-            { src: '/products/weatherstation/charts.jpg', alt: 'Weatherstation.nu wind speed, temperature and WBGT charts', caption: 'Interactive charts', ratio: 1305 / 755 },
+            // charts, mobile-charts and export-preview are shown in the highlights above
             { src: '/products/weatherstation/export-sensors.jpg', alt: 'Weatherstation.nu export, step 1: picking the sensors to export', caption: 'Export: pick sensors', ratio: 925 / 575 },
-            { src: '/products/weatherstation/export-preview.jpg', alt: 'Weatherstation.nu export, step 4: preview of the first CSV rows', caption: 'Export: CSV preview', ratio: 925 / 715 },
             { src: '/products/weatherstation/mobile.jpg', alt: 'Weatherstation.nu dashboard on a phone', caption: 'On mobile', ratio: 585 / 1266 },
-            { src: '/products/weatherstation/mobile-charts.jpg', alt: 'Weatherstation.nu WBGT, pressure and wind speed chart on a phone', caption: 'Charts on mobile', ratio: 585 / 1266 },
         ],
     },
     {

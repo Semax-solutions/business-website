@@ -106,6 +106,40 @@ const ProductDetail = ({ product, next }: { product: Product; next: Product }) =
                     </div>
                 </div>
 
+                {product.steps && (
+                    <section className={classes.steps}>
+                        <div className="wrap">
+                            <h2 data-reveal>How it works</h2>
+                            <ol data-stagger>
+                                {product.steps.map((step, i) => (
+                                    <li key={step}>
+                                        <span className={classes.stepNumber}>{String(i + 1).padStart(2, '0')}</span>
+                                        <p>{step}</p>
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
+                    </section>
+                )}
+
+                {product.highlights && (
+                    <div className={`wrap ${classes.highlights}`}>
+                        {product.highlights.map((h) => (
+                            <section className={classes.highlight} key={h.title}>
+                                <div className={classes.highlightText} data-reveal>
+                                    <h2>{h.title}</h2>
+                                    <p>{h.text}</p>
+                                </div>
+                                <div className={classes.highlightImage} data-portrait={h.image.ratio !== undefined && h.image.ratio < 1 ? '' : undefined}>
+                                    <div className={classes.highlightFrame} style={{ aspectRatio: h.image.ratio }} data-clip>
+                                        <ProductImage src={h.image.src} alt={h.image.alt} />
+                                    </div>
+                                </div>
+                            </section>
+                        ))}
+                    </div>
+                )}
+
                 <div className={classes.gallery} ref={galleryRef}>
                     <div className={classes.galleryTrack} ref={trackRef}>
                         <div className={classes.galleryIntro}>
