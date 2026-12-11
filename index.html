@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./Semax_Logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semax Solutions | Websites, web apps &amp; native apps</title>
+    <meta name="description" content="Semax Solutions builds custom websites, web applications and native apps in the language that fits your use case." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+    <!-- Loading screen styles are inline so it paints before any JS/CSS arrives -->
+    <style>
+      html.is-loading { overflow: hidden; }
+      #preloader {
+        position: fixed; inset: 0; z-index: 100000;
+        display: flex; align-items: center; justify-content: center;
+        background: radial-gradient(120% 90% at 20% 10%, #4A7C7E 0%, #1F3B3D 55%, #142829 100%);
+      }
+      #preloader .pl-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+      #preloader .pl-logo { width: 96px; height: 96px; overflow: visible; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.35)); }
+      #preloader .pl-badge {
+        transform-box: fill-box; transform-origin: center;
+        transform: scale(0.4) rotate(-45deg); opacity: 0;
+        animation: pl-badge-in 0.7s cubic-bezier(.2, 1.4, .4, 1) forwards, pl-breathe 2.4s ease-in-out 1.4s infinite;
+      }
+      #preloader .pl-ring {
+        transform-box: fill-box; transform-origin: center; opacity: 0;
+        animation: pl-ring 2.4s ease-out 1.4s infinite;
+      }
+      #preloader .pl-draw path {
+        stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round;
+        animation: pl-draw 0.9s cubic-bezier(.65, 0, .35, 1) forwards;
+      }
+      #preloader .pl-draw path:nth-child(1) { animation-delay: 0.3s; }
+      #preloader .pl-draw path:nth-child(2) { animation-delay: 0.45s; }
+      #preloader .pl-draw path:nth-child(3) { animation-delay: 0.2s; }
+      #preloader .pl-draw path:nth-child(4) { animation-delay: 0.35s; }
+      #preloader .pl-shine path {
+        fill: none; stroke: #ffffff; stroke-linecap: round; opacity: 0;
+        stroke-dasharray: 0.1 0.9; stroke-dashoffset: 0;
+        animation: pl-shine 2.4s linear 1.2s infinite;
+      }
+      #preloader .pl-name {
+        display: flex; font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 14px;
+        letter-spacing: 0.32em; color: rgba(255, 255, 255, 0.85); margin: 0;
+      }
+      #preloader .pl-bar { width: 160px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
+      #preloader .pl-bar span {
+        display: block; height: 100%; background: #E8956B; transform-origin: left;
+        transform: scaleX(0); animation: pl-fill 3s cubic-bezier(.1, .7, .3, 1) forwards;
+      }
+      #preloader .pl-name span {
+        display: inline-block; white-space: pre; opacity: 0; transform: translateY(10px);
+        animation: pl-letter 0.5s cubic-bezier(.2, .8, .2, 1) forwards;
+        animation-delay: calc(0.7s + var(--i) * 0.04s);
+      }
+      #preloader .pl-bar { opacity: 0; animation: pl-fade 0.4s ease 0.9s forwards; }
+      @keyframes pl-badge-in { to { transform: scale(1) rotate(0); opacity: 1; } }
+      @keyframes pl-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+      @keyframes pl-ring { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.5); opacity: 0; } }
+      @keyframes pl-draw { to { stroke-dashoffset: 0; } }
+      @keyframes pl-shine { 0% { stroke-dashoffset: 1; opacity: 0.85; } 100% { stroke-dashoffset: -0.1; opacity: 0.85; } }
+      @keyframes pl-letter { to { opacity: 1; transform: none; } }
+      @keyframes pl-fade { to { opacity: 1; } }
+      @keyframes pl-fill { to { transform: scaleX(0.85); } }
+      @media (prefers-reduced-motion: reduce) {
+        #preloader .pl-logo *, #preloader .pl-name span, #preloader .pl-bar { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
+        #preloader .pl-shine, #preloader .pl-ring { display: none; }
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-BnDlN_Md.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DxZNF8ge.css">
+  </head>
+  <body>
+    <script>document.documentElement.classList.add('is-loading')</script>
+    <div id="preloader" role="status" aria-label="Loading Semax Solutions">
+      <div class="pl-inner">
+        <svg class="pl-logo" viewBox="0 0 116 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect class="pl-ring" width="116" height="116" rx="24" stroke="#75B4B4" stroke-width="2"/>
+          <rect class="pl-badge" width="116" height="116" rx="24" fill="#13282D"/>
+          <g clip-path="url(#pl-clip)">
+            <g class="pl-draw">
+              <path d="M47.22 27.2043L30.3416 37.7512C28.6486 38.8091 27.62 40.6646 27.62 42.661C27.62 42.8606 27.6303 43.0589 27.6505 43.255" pathLength="1" stroke-width="3.626" stroke="url(#pl-g0)"/>
+              <path d="M88.576 45.764V73.269" pathLength="1" stroke-width="3.626" stroke-linejoin="round" stroke="url(#pl-g1)"/>
+              <path d="M88.576 47.92V44C88.576 40.668 87.0897 38.523 84.264 36.7573L61.822 22.734C59.6612 21.3838 56.5348 21.3838 54.374 22.734L44.77 28.7352C41.9443 30.5009 40.164 32.967 40.164 35.711C40.164 38.455 41.9443 40.9211 44.77 42.6868L85.8544 68.3592C87.5475 69.4171 88.576 71.2726 88.576 73.269C88.576 75.2654 87.5475 77.1209 85.8544 78.1789L68.976 88.7257" pathLength="1" stroke-width="3.626" stroke="url(#pl-g2)"/>
+              <path d="M27.6505 42.067C27.6303 42.2631 27.62 42.4613 27.62 42.661C27.62 44.6574 28.6486 46.5129 30.3416 47.5708L71.426 73.2432C74.2517 75.0089 76.032 77.475 76.032 80.219C76.032 82.963 74.2517 85.4291 71.426 87.1948L61.822 93.196C59.6612 94.5463 56.5348 94.5463 54.374 93.196L31.932 79.1727C29.1063 77.407 27.62 75.262 27.62 71.93V42.5238" pathLength="1" stroke-width="3.626" stroke="url(#pl-g3)"/>
+            </g>
+            <g class="pl-shine">
+              <path d="M47.22 27.2043L30.3416 37.7512C28.6486 38.8091 27.62 40.6646 27.62 42.661C27.62 42.8606 27.6303 43.0589 27.6505 43.255" pathLength="1" stroke-width="2.2"/>
+              <path d="M88.576 45.764V73.269" pathLength="1" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M88.576 47.92V44C88.576 40.668 87.0897 38.523 84.264 36.7573L61.822 22.734C59.6612 21.3838 56.5348 21.3838 54.374 22.734L44.77 28.7352C41.9443 30.5009 40.164 32.967 40.164 35.711C40.164 38.455 41.9443 40.9211 44.77 42.6868L85.8544 68.3592C87.5475 69.4171 88.576 71.2726 88.576 73.269C88.576 75.2654 87.5475 77.1209 85.8544 78.1789L68.976 88.7257" pathLength="1" stroke-width="2.2"/>
+              <path d="M27.6505 42.067C27.6303 42.2631 27.62 42.4613 27.62 42.661C27.62 44.6574 28.6486 46.5129 30.3416 47.5708L71.426 73.2432C74.2517 75.0089 76.032 77.475 76.032 80.219C76.032 82.963 74.2517 85.4291 71.426 87.1948L61.822 93.196C59.6612 94.5463 56.5348 94.5463 54.374 93.196L31.932 79.1727C29.1063 77.407 27.62 75.262 27.62 71.93V42.5238" pathLength="1" stroke-width="2.2"/>
+            </g>
+          </g>
+          <defs>
+            <linearGradient id="pl-g0" x1="29.5524" y1="33.1586" x2="47.22" y2="33.1586" gradientUnits="userSpaceOnUse"><stop stop-color="#75B4B4"/><stop offset="1" stop-color="#32595E"/></linearGradient>
+            <linearGradient id="pl-g1" x1="87.576" y1="48.6694" x2="87.576" y2="71.5257" gradientUnits="userSpaceOnUse"><stop stop-color="#75B5B5"/><stop offset="0.49" stop-color="#60A3A4"/><stop offset="1" stop-color="#345A60"/></linearGradient>
+            <linearGradient id="pl-g2" x1="58.0788" y1="21.6759" x2="58.0788" y2="88.7833" gradientUnits="userSpaceOnUse"><stop stop-color="#76B9B7"/><stop offset="0.34" stop-color="#75B5B5"/><stop offset="0.43" stop-color="#75B5B5"/><stop offset="0.74" stop-color="#6CADAF"/><stop offset="0.86" stop-color="#559598"/><stop offset="1" stop-color="#3F7379"/></linearGradient>
+            <linearGradient id="pl-g3" x1="27.62" y1="45.3108" x2="27.62" y2="94.1589" gradientUnits="userSpaceOnUse"><stop stop-color="#75B4B4"/><stop offset="1" stop-color="#6CAEB0"/></linearGradient>
+            <clipPath id="pl-clip"><rect width="65.072" height="77.224" transform="translate(25.464 19.5)"/></clipPath>
+          </defs>
+        </svg>
+        <p class="pl-name" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">E</span><span style="--i:2">M</span><span style="--i:3">A</span><span style="--i:4">X</span><span style="--i:5"> </span><span style="--i:6">S</span><span style="--i:7">O</span><span style="--i:8">L</span><span style="--i:9">U</span><span style="--i:10">T</span><span style="--i:11">I</span><span style="--i:12">O</span><span style="--i:13">N</span><span style="--i:14">S</span></p>
+        <div class="pl-bar"><span></span></div>
+      </div>
+    </div>
+    <div id="root"></div>
+  </body>
+</html>
