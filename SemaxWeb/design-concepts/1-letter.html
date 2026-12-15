@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 1 · Letter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF7;
+    --ink: #1D2222;
+    --soft: #5C6566;
+    --rule: #E2DFD8;
+    --link: #3E7A7C;
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 20px/1.6 var(--serif); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  .col { max-width: 700px; margin: 0 auto; padding: 0 20px; }
+  .wide { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+  h1 { font-size: clamp(2rem, 5vw, 2.9rem); margin: 0 0 24px; }
+  h2 { font-size: 1.6rem; margin: 0 0 20px; }
+  h3 { font-size: 1.15rem; margin: 0; }
+  p { margin: 0 0 1em; }
+  .small { font: 14px/1.5 var(--sans); color: var(--soft); }
+
+  header { padding: 28px 0; }
+  header .col { display: flex; justify-content: space-between; align-items: center; font: 15px var(--sans); }
+  header .me { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; }
+  header .me img { width: 28px; height: 28px; }
+  header nav { display: flex; gap: 20px; }
+  header nav a { color: var(--soft); text-decoration: none; }
+  header nav a:hover { color: var(--ink); }
+
+  .intro { padding: 72px 0 40px; }
+  .intro p { font-size: 1.15em; color: #343B3B; }
+  figure { margin: 0; }
+  figcaption { font: 14px/1.5 var(--sans); color: var(--soft); margin-top: 10px; }
+  .photo { margin: 24px auto 0; }
+  .photo img { width: 100%; aspect-ratio: 3/2; object-fit: cover; object-position: center 30%; }
+
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--rule); }
+
+  dl { margin: 0; display: grid; grid-template-columns: 200px 1fr; gap: 18px 32px; }
+  dt { font-weight: 500; }
+  dd { margin: 0; color: #343B3B; }
+
+  .shot { margin: 40px auto; }
+  .shot img { width: 100%; border: 1px solid var(--rule); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 16px; align-items: end; }
+  .pair img { border: 1px solid var(--rule); }
+  ul.plain { padding-left: 1.1em; margin: 0 0 1em; }
+  ul.plain li { margin-bottom: 8px; }
+  ul.plain b { font-weight: 500; }
+
+  ol.steps { padding-left: 1.4em; margin: 0; }
+  ol.steps li { margin-bottom: 14px; padding-left: 6px; }
+  ol.steps b { font-weight: 500; }
+
+  .contact p.big { font-size: 1.6rem; line-height: 1.35; margin-bottom: 32px; }
+  .addr { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font: 15px/1.6 var(--sans); color: var(--soft); }
+  footer { padding: 48px 0 64px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 18px; }
+    header nav { gap: 14px; }
+    .intro { padding-top: 40px; }
+    dl { grid-template-columns: 1fr; gap: 4px; }
+    dd { margin-bottom: 16px; }
+    .pair { grid-template-columns: 1fr 1fr; }
+    .pair figure:last-child { grid-column: 1 / -1; }
+    .addr { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="col">
+    <a class="me" href="#"><img src="/Semax_Logo.svg" alt="">Semax Solutions</a>
+    <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="col intro">
+    <h1>Software that fits your business.</h1>
+    <p>We are Sem Winters and Max Verheul. We build websites, web applications and native apps, in the language that fits your use case. No generic tools, just technology made for the way you work.</p>
+    <p>Right now that includes <a href="#work">Weatherstation.nu</a>, a live weather platform we built with Mierij Meteo.</p>
+  </div>
+  <figure class="wide photo">
+    <img src="/Owner-semax.jpg" alt="Max Verheul and Sem Winters">
+    <figcaption>Max Verheul and Sem Winters, the two people you'll be working with.</figcaption>
+  </figure>
+
+  <section id="services">
+    <div class="col">
+      <h2>What we do</h2>
+      <p>From the first sketch to a product in production. We design, build and maintain software for the web, mobile and desktop, and connect it to the systems you already use.</p>
+      <dl style="margin-top: 32px">
+        <dt>Websites</dt><dd>Fast, responsive and search-friendly. From a sharp landing page to a complete company site that is easy to keep up to date.</dd>
+        <dt>Web applications</dt><dd>Dashboards, portals and platforms that run in the browser, with live data, user accounts and integrations.</dd>
+        <dt>Native apps</dt><dd>iOS, Android and desktop. Native or cross-platform, depending on what your users and your budget need.</dd>
+        <dt>Data &amp; APIs</dt><dd>APIs, data pipelines and real-time synchronisation, so your data flows to where it is needed.</dd>
+        <dt>IT strategy</dt><dd>Advice on architecture and technology choices that still hold up years from now.</dd>
+        <dt>Maintenance</dt><dd>Monitoring, updates, security patches and performance tuning after launch.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="col">
+      <h2>Weatherstation.nu</h2>
+      <p class="small" style="margin-bottom: 20px">Web application for Mierij Meteo · <a href="https://weatherstation.nu">weatherstation.nu</a></p>
+      <p>Mierij Meteo has designed and built professional weather measurement equipment since 1983. Together with them we built Weatherstation.nu: an online platform that brings the measurements from their weather stations to the browser.</p>
+      <p>Each organisation gets its own dashboards with live tiles for wind, temperature, humidity and pressure, interactive charts, a rain radar and heat-stress (WBGT) advice. Layouts are fully customisable, and thresholds trigger warnings when conditions change.</p>
+    </div>
+    <figure class="wide shot">
+      <img src="/products/weatherstation/cover.jpg" alt="Weatherstation.nu dashboard">
+      <figcaption>The main dashboard. Every tile can switch units: m/s, km/h or Beaufort, °C or °F, hPa and more.</figcaption>
+    </figure>
+    <div class="col">
+      <ul class="plain">
+        <li><b>Heat stress (WBGT)</b> with a colour-coded risk flag and work advice for each level.</li>
+        <li><b>Charts</b> from 1 hour up to 30 days, next to a live Buienradar rain radar.</li>
+        <li><b>Thresholds</b> you set yourself, with a history of every warning that was triggered and resolved.</li>
+        <li><b>Multiple organisations</b>, each with its own drag-and-drop layout, data export and audit log.</li>
+      </ul>
+    </div>
+    <div class="wide pair" style="margin-top: 40px">
+      <figure><img src="/products/weatherstation/mobile.jpg" alt="Dashboard on a phone"><figcaption>On a phone</figcaption></figure>
+      <figure><img src="/products/weatherstation/mobile-charts.jpg" alt="Charts on a phone"><figcaption>Charts on mobile</figcaption></figure>
+      <figure><img src="/products/weatherstation/charts.jpg" alt="Wind, temperature and WBGT charts"><figcaption>Wind, temperature and WBGT over 6 hours</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="col">
+      <h2>How a project goes</h2>
+      <ol class="steps">
+        <li><b>Discover.</b> We start with your goals, users and existing systems, and translate them into a clear plan.</li>
+        <li><b>Design.</b> We choose the architecture and the language that fit your use case, not the other way around.</li>
+        <li><b>Build.</b> Short iterations with regular demos, so you see progress and can steer along the way.</li>
+        <li><b>Launch and support.</b> We deploy, monitor and keep improving your product after it goes live.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="col">
+      <h2>Contact</h2>
+      <p class="big">Have an idea for a website or app? Mail us at <a href="mailto:info@semaxsolutions.nl">info@semaxsolutions.nl</a> and tell us what you want to build.</p>
+      <div class="addr">
+        <div>Semax Solutions<br>P.C. Staalweg 12<br>3731 TJ Bilthoven</div>
+        <div><a href="https://www.linkedin.com/in/sem-winters/">Sem Winters on LinkedIn</a><br><a href="https://www.linkedin.com/in/maxverheul/">Max Verheul on LinkedIn</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="col small">© 2026 Semax Solutions</div></footer>
+</body>
+</html>

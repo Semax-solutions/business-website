@@ -1,0 +1,40 @@
+.banner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(32px, 6vw, 64px);
+    border-radius: var(--radius-lg);
+    background: var(--primary-color-deep);
+    color: #FFFFFF;
+}
+
+.content {
+    position: relative;
+    max-width: 620px;
+}
+
+.title {
+    color: #FFFFFF;
+    margin-bottom: 12px;
+}
+
+.text {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+}
+
+.banner :global(.btn) {
+    position: relative;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

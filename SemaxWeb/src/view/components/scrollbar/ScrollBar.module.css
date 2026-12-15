@@ -1,0 +1,33 @@
+/* Invisible rail from below the header to the bottom of the window.
+   Clicks pass through it to the page; only the thumb is interactive. */
+.rail {
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    bottom: 0;
+    width: 14px;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.thumb {
+    position: absolute;
+    top: 0;
+    right: 3px;
+    width: 6px;
+    border-radius: 999px;
+    background-color: var(--primary-color-main);
+    opacity: 0.8;
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    transition: width 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.thumb:hover,
+.dragging {
+    width: 10px;
+    opacity: 1;
+    background-color: var(--primary-color-header);
+}
