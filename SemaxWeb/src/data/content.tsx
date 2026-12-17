@@ -207,7 +207,30 @@ export const products: Product[] = [
         tagline: 'A management tool for sensor equipment in the field: which sensors and dataloggers are where, for which company, and where their data goes.',
         description: [
             'Mierij Meteo and Numeto have sensors, dataloggers and displays running at locations for many different companies. Mierij Meteo places and maintains the equipment, Numeto handles sales and client relations. Numeto Management keeps track of all of it: every location on a map, every device by serial number, and where each measurement ends up.',
-            'It is linked to Weatherstation.nu, so every datalogger shows its live data and status right in the app. Field visits, sensor replacements and maintenance due dates are planned and recorded in the same place.',
+            'It is made for the people who place, maintain and sell that equipment. With sensors spread over many sites and companies, it is easy to lose track of which device is where, when it was last checked and whether it still sends data. Numeto Management answers those questions in one place, at the office or on a phone in the field.',
+        ],
+        steps: [
+            'Every location, sensor and datalogger is registered, with its serial number and the company it belongs to.',
+            'Dataloggers are linked to Weatherstation.nu, so their live status shows up in the app.',
+            'Maintenance due dates show which locations need a visit next.',
+            'On site, scanning the NFC tag opens the visit form. The report and the equipment list are updated straight away.',
+        ],
+        highlights: [
+            {
+                title: 'Every location at a glance',
+                text: 'All locations are on one map, with nearby locations grouped together. Open a location and you see it as a diagram: its sensors, dataloggers and displays, and the company systems their data flows to. Because the app is linked to Weatherstation.nu, a datalogger that stops sending data is highlighted right away.',
+                image: { src: '/products/numeto-management/viewer.jpg', alt: 'Numeto Management location viewer: stations with their sensors and dataloggers, linked to Weatherstation.nu', ratio: 1555 / 779 },
+            },
+            {
+                title: 'Every device by serial number',
+                text: 'Sensors and dataloggers are tracked by serial number, whether they are in the field or in storage. Every move is kept in a placement history, so you always know where a device has been. Replacement intervals per product give each sensor a due date, which makes it clear what needs attention next.',
+                image: { src: '/products/numeto-management/dataloggers.jpg', alt: 'Numeto Management datalogger list with location, destination and Weatherstation status', ratio: 1000 / 500 },
+            },
+            {
+                title: 'Visit reports from the field',
+                text: 'Numeto Management works as an app on a phone. On site, scanning the NFC tag at the location opens the visit form for that location. Record a reading and a note per sensor, mark sensors as replaced and add photos and the work done. The report is saved as a page and a PDF, and replaced sensors are updated in the equipment list straight away.',
+                image: { src: '/products/numeto-management/visit-report.jpg', alt: 'Numeto Management visit form with a reading and note per sensor', ratio: 550 / 739 },
+            },
         ],
         features: [
             { title: 'Map of all locations', text: 'Every location on one map, nearby locations grouped together, and problem locations highlighted by their Weatherstation status.' },
@@ -220,10 +243,7 @@ export const products: Product[] = [
         tags: ['Web application', 'Asset management', 'Maps', 'API integration', 'PWA'],
         url: 'https://numeto-management.nl',
         cover: { src: '/products/numeto-management/cover.jpg', alt: 'Numeto Management map with sensor locations in the Netherlands', ratio: 1555 / 779 },
-        gallery: [
-            { src: '/products/numeto-management/viewer.jpg', alt: 'Numeto Management location viewer: stations with their sensors and dataloggers, linked to Weatherstation.nu', caption: 'Location viewer', ratio: 1555 / 779 },
-            { src: '/products/numeto-management/dataloggers.jpg', alt: 'Numeto Management datalogger list with location, destination and Weatherstation status', caption: 'Dataloggers', ratio: 1000 / 500 },
-            { src: '/products/numeto-management/visit-report.jpg', alt: 'Numeto Management visit form with a reading and note per sensor', caption: 'Visit form', ratio: 550 / 739 },
-        ],
+        // viewer, dataloggers and visit-report are shown in the highlights above; add new screenshots here
+        gallery: [],
     },
 ];

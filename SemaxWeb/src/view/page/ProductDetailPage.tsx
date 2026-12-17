@@ -41,7 +41,8 @@ const ProductDetail = ({ product, next }: { product: Product; next: Product }) =
     useGSAP(() => {
         const mm = gsap.matchMedia();
         mm.add(`(min-width: 1025px) and ${MOTION_OK}`, () => {
-            const track = trackRef.current!;
+            const track = trackRef.current;
+            if (!track) return;
             const distance = () => track.scrollWidth - window.innerWidth;
 
             gsap.to(track, {
@@ -140,6 +141,7 @@ const ProductDetail = ({ product, next }: { product: Product; next: Product }) =
                     </div>
                 )}
 
+                {product.gallery.length > 0 && (
                 <div className={classes.gallery} ref={galleryRef}>
                     <div className={classes.galleryTrack} ref={trackRef}>
                         <div className={classes.galleryIntro}>
@@ -155,6 +157,7 @@ const ProductDetail = ({ product, next }: { product: Product; next: Product }) =
                         ))}
                     </div>
                 </div>
+                )}
             </article>
 
             {next.slug !== product.slug && (

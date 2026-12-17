@@ -21,7 +21,8 @@ export function startPreloader() {
     };
     if (!el) return finish();
 
-    const loaded = Promise.all([windowLoaded(), document.fonts?.ready ?? Promise.resolve(), wait(500)]);
+    // Minimum of 1.2s so the logo has finished drawing itself before it leaves
+    const loaded = Promise.all([windowLoaded(), document.fonts?.ready ?? Promise.resolve(), wait(1200)]);
 
     // Never keep people waiting longer than 5 seconds
     Promise.race([loaded, wait(5000)]).then(() => {
@@ -37,6 +38,7 @@ export function startPreloader() {
 
         gsap.timeline({ onComplete: () => el.remove() })
             .fromTo(bar, { scaleX: current }, { scaleX: 1, duration: 0.35, ease: 'power2.out' })
+            .to(el.querySelector('.pl-logo'), { scale: 1.12, duration: 0.25, ease: 'back.out(3)' }, '-=0.1')
             .to(el.querySelector('.pl-inner'), { y: -24, autoAlpha: 0, duration: 0.35, ease: 'power2.in' }, '+=0.05')
             .add(finish)
             .to(el, { yPercent: -100, duration: 0.85, ease: 'power4.inOut' }, '<');

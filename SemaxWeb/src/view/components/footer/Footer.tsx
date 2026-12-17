@@ -23,15 +23,15 @@ const Footer = () => {
 
                     <div className={classes.linkContainer}>
                         <div className={classes.linkDiv}>
-                        <Link className={classes.link} to='tel:+316xxxxxxxx'>
+                        <a className={classes.link} href='tel:+316xxxxxxxx'>
                                 <p>+31 6 xx xx xx xx</p>
-                            </Link> 
+                            </a> 
                         </div>
                         <div className={classes.linkDiv}>
                             <img className={classes.icon} alt='Email icon' src='/Email_icon.png'></img>
-                            <Link className={classes.link} to='mailto:info@semaxsolutions.nl'>
+                            <a className={classes.link} href='mailto:info@semaxsolutions.nl'>
                                 <p>info@semaxsolutions.nl</p>
-                            </Link>
+                            </a>
                         </div>
                         <div className={classes.linkDiv}>
                             <img className={classes.icon} alt='LinkedIn icon' src='/Linkedin-icon.png'></img>
