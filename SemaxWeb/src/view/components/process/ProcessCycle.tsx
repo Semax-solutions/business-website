@@ -16,7 +16,7 @@ const HOLD_AFTER = 0.3;
 /** One colour per step, in order. */
 const COLORS = [
     'var(--primary-color-main)',
-    'var(--primary-color-deep)',
+    'var(--step-dark)',
     'var(--secondary-color-highligts)',
     'var(--accent-color-complementary)',
 ];

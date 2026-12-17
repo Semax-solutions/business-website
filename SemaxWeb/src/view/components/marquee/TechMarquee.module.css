@@ -20,14 +20,14 @@
     font-size: clamp(1.3rem, 2.6vw, 2rem);
     font-weight: 600;
     white-space: nowrap;
-    color: var(--primary-color-deep);
+    color: var(--strong-text);
 }
 
 .dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: rgba(61, 78, 80, 0.3);
+    background: rgba(var(--line-rgb), 0.3);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -201,10 +201,11 @@ const HomePage = () => {
                             description="Specialists in professional weather measurement since 1983. They place and maintain the stations behind Weatherstation.nu and Numeto Management."
                             link="https://mierijmeteonl.nl/"
                         />
-                        {/* TODO: add logoUrl and link once Numeto's logo and website are available */}
                         <PartnerCard
+                            logoUrl="/Numeto.jpg"
                             name="Numeto"
                             description="Sales and client relations for Mierij Meteo's weather measurement. Together we built Weatherstation.nu and Numeto Management."
+                            link="https://numeto.nl/"
                         />
                     </div>
                 </div>

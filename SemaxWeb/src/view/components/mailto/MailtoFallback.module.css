@@ -16,7 +16,7 @@
     padding: 12px 18px;
     border-radius: var(--radius-lg);
     background: var(--primary-color-ink);
-    color: var(--accent-color-clean);
+    color: #FFFFFF;
     font-family: var(--font-body);
     font-size: 14px;
     border: 1px solid rgba(255, 255, 255, 0.12);

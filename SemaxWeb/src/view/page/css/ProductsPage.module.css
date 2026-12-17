@@ -55,7 +55,7 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--accent-color-clean);
-  border: 1px solid rgba(61, 78, 80, 0.12);
+  border: 1px solid rgba(var(--line-rgb), 0.12);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -92,7 +92,7 @@
 .cardClient {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--primary-color-header);
+  color: var(--accent-text);
   margin-bottom: 8px;
 }
 
@@ -117,12 +117,12 @@
   margin-top: auto;
   padding-top: 24px;
   font-weight: 600;
-  color: var(--primary-color-deep);
+  color: var(--strong-text);
 }
 
 .productCard:hover .readMore,
 .next:hover .readMore {
-  color: var(--primary-color-header);
+  color: var(--accent-text);
 }
 
 /* ================= Case ================= */
@@ -132,8 +132,9 @@
 
 .client {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 8px 14px;
   padding: 8px 16px 8px 8px;
   margin-bottom: 20px;
   border-radius: var(--radius-sm);
@@ -192,7 +193,7 @@
   font-size: 0.85rem;
   font-weight: 500;
   background: rgba(95, 158, 160, 0.12);
-  color: var(--primary-color-header);
+  color: var(--accent-text);
 }
 
 .features {
@@ -373,7 +374,7 @@
 /* ================= Next product ================= */
 .nextSection {
   padding: clamp(48px, 7vw, 88px) 0 0;
-  border-top: 1px solid rgba(61, 78, 80, 0.12);
+  border-top: 1px solid rgba(var(--line-rgb), 0.12);
 }
 
 .next {
@@ -409,7 +410,7 @@
   display: block;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--primary-color-header);
+  color: var(--accent-text);
   margin-bottom: 8px;
 }
 

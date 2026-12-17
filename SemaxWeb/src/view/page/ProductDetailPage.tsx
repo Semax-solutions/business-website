@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import classes from './css/ProductsPage.module.css';
 import ProductImage from '../components/product_image/ProductImage';
+import LiveDemo from '../components/demo/LiveDemo';
 import CtaBanner from '../components/cta/CtaBanner';
 import { ArrowRightIcon, CheckIcon, ExternalIcon } from '../components/icons/Icons';
 import { products, type Product } from '../../data/content';
@@ -85,6 +86,8 @@ const ProductDetail = ({ product, next }: { product: Product; next: Product }) =
                     <div className={classes.cover} style={{ aspectRatio: product.cover.ratio }} data-clip>
                         <ProductImage src={product.cover.src} alt={product.cover.alt} />
                     </div>
+
+                    {product.liveDemo && <LiveDemo name={product.name} url={product.url} poster={product.cover.src} />}
 
                     <div className={classes.details}>
                         <div className={classes.story}>

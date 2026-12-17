@@ -1,0 +1,83 @@
+.section {
+    padding-top: clamp(56px, 8vw, 96px);
+}
+
+.section h2 {
+    margin: 0 0 12px;
+}
+
+.intro {
+    margin: 0 0 28px;
+}
+
+/* Fixed height: the page below (with its pinned gallery) must not move when the demo changes view */
+.window {
+    --demo-height: 700px;
+    display: flex;
+    flex-direction: column;
+    height: var(--demo-height);
+    overflow: hidden;
+    border: 1px solid rgba(var(--line-rgb), 0.2);
+    border-radius: var(--radius-lg);
+    background: #0E1617;
+    box-shadow: var(--shadow-lift);
+}
+
+.bar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    padding: 0 14px;
+    background: var(--primary-color-ink);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.badge {
+    flex-shrink: 0;
+    padding: 2px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--secondary-color-highligts);
+    color: #1F1A16;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
+/* On phones the window is nearly as tall as the screen, with some page left to scroll past it */
+@media (max-width: 768px) {
+    .window {
+        --demo-height: max(560px, calc(100svh - var(--header-height) - 40px));
+    }
+
+    .compact {
+        --demo-height: 380px;
+    }
+}

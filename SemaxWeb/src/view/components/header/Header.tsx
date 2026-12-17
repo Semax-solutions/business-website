@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import NavButton from '../button/navbutton/NavButton';
+import ThemeToggle from '../theme/ThemeToggle';
 import classes from './Header.module.css'
 import { gsap, useGSAP, MOTION_OK } from '../../../lib/gsap';
 import { pageReady } from '../../../lib/preloader';
@@ -66,22 +67,26 @@ const Header = () => {
                     <img className={classes.logo} alt="Semax Solutions" src="/Header_logo.png" />
                 </Link>
 
-                <nav className={classes.nav} aria-label="Main">
-                    {links.map((l) => <NavButton key={l.path} path={l.path}>{l.label}</NavButton>)}
-                </nav>
+                <div className={classes.actions}>
+                    <nav className={classes.nav} aria-label="Main">
+                        {links.map((l) => <NavButton key={l.path} path={l.path}>{l.label}</NavButton>)}
+                    </nav>
 
-                <button
-                    type="button"
-                    className={classes.navbarToggle}
-                    onClick={() => setMenuOpen(!isMenuOpen)}
-                    aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-                    aria-expanded={isMenuOpen}
-                    aria-controls="mobile-menu"
-                >
-                    <span className={`${classes.iconBar} ${isMenuOpen ? classes.closeFirst : ''}`}></span>
-                    <span className={`${classes.iconBar} ${isMenuOpen ? classes.hideMiddle : ''}`}></span>
-                    <span className={`${classes.iconBar} ${isMenuOpen ? classes.closeLast : ''}`}></span>
-                </button>
+                    <ThemeToggle />
+
+                    <button
+                        type="button"
+                        className={classes.navbarToggle}
+                        onClick={() => setMenuOpen(!isMenuOpen)}
+                        aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                        aria-expanded={isMenuOpen}
+                        aria-controls="mobile-menu"
+                    >
+                        <span className={`${classes.iconBar} ${isMenuOpen ? classes.closeFirst : ''}`}></span>
+                        <span className={`${classes.iconBar} ${isMenuOpen ? classes.hideMiddle : ''}`}></span>
+                        <span className={`${classes.iconBar} ${isMenuOpen ? classes.closeLast : ''}`}></span>
+                    </button>
+                </div>
             </div>
         </header>
 

@@ -138,6 +138,8 @@ export interface Product {
     description: string[];
     /** Optional "How it works" steps, shown as a numbered row. */
     steps?: string[];
+    /** Shows `url` in a frame below the cover, as a live demo. Only for pages that work without an account. */
+    liveDemo?: boolean;
     /** Optional image-and-text blocks, shown alternating left and right. */
     highlights?: { title: string; text: string; image: ProductImage }[];
     features: { title: string; text: string }[];
@@ -152,7 +154,7 @@ export const products: Product[] = [
         slug: 'weatherstation',
         name: 'Weatherstation.nu',
         client: 'Mierij Meteo & Numeto',
-        clientLogos: ['/Mierij_Meteo.png'],
+        clientLogos: ['/Mierij_Meteo.png', '/Numeto.jpg'],
         tagline: 'A live weather dashboard for professional weather stations: every measurement, warning and trend in one screen.',
         description: [
             'Mierij Meteo has designed and built professional weather measurement equipment since 1983. They place and maintain the weather stations, and their partner Numeto takes care of sales and client relations. For both of them we built Weatherstation.nu: an online platform that brings the measurements from those stations to the browser.',
@@ -191,6 +193,7 @@ export const products: Product[] = [
         ],
         tags: ['Web application', 'Real-time data', 'Data visualisation', 'Multi-tenant', 'API integration'],
         // Public share link of a live dashboard, so visitors can see it without an account
+        liveDemo: true,
         url: 'https://weatherstation.nu/share#token=LlhmayPTlxcrAxwTkPboFrB1CgMmwMZ-ysaPzMzNbM8',
         cover: { src: '/products/weatherstation/cover.jpg', alt: 'Weatherstation.nu dashboard with wind compass, wind speed, gust, humidity, temperature, WBGT and pressure tiles', ratio: 1305 / 890 },
         gallery: [
@@ -203,7 +206,7 @@ export const products: Product[] = [
         slug: 'numeto-management',
         name: 'Numeto Management',
         client: 'Mierij Meteo & Numeto',
-        clientLogos: ['/Mierij_Meteo.png'],
+        clientLogos: ['/Mierij_Meteo.png', '/Numeto.jpg'],
         tagline: 'A management tool for sensor equipment in the field: which sensors and dataloggers are where, for which company, and where their data goes.',
         description: [
             'Mierij Meteo and Numeto have sensors, dataloggers and displays running at locations for many different companies. Mierij Meteo places and maintains the equipment, Numeto handles sales and client relations. Numeto Management keeps track of all of it: every location on a map, every device by serial number, and where each measurement ends up.',

@@ -8,7 +8,7 @@
   font-weight: 400;
   color-scheme: light;
   color: var(--secondary-color-text);
-  background-color: #FFFFFF;
+  background-color: var(--page-background);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -32,12 +32,47 @@
 
   --h-color: #1F2D2E;
 
+  /* Roles that change with the theme */
+  --page-background: #FFFFFF;
+  --accent-text: var(--primary-color-header);   /* teal text and icons */
+  --strong-text: var(--primary-color-deep);     /* wordmarks, "read more" */
+  --line-rgb: 61, 78, 80;                       /* borders: rgba(var(--line-rgb), 0.12) */
+  --hover-surface: rgba(255, 255, 255, 0.5);
+  --btn-dark-bg: var(--primary-color-deep);
+  --btn-dark-bg-hover: var(--primary-color-header);
+  --step-dark: var(--primary-color-deep);       /* second step of the process ring */
+  --on-accent: #1F2D2E;                         /* text on teal, orange or green; same in both themes */
+
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 10px;
   --shadow-soft: 0 1px 2px rgba(20, 40, 41, 0.06), 0 8px 24px rgba(20, 40, 41, 0.08);
   --shadow-lift: 0 2px 4px rgba(20, 40, 41, 0.08), 0 20px 40px rgba(20, 40, 41, 0.14);
   --header-height: 80px;
+}
+
+/* Dark theme. data-theme is set in index.html and by src/lib/theme.ts */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --page-background: #0F1C1D;
+  --secondary-color-background: #142526;
+  --accent-color-clean: #1C3133;
+
+  --h-color: #F1F6F5;
+  --secondary-color-text: #D3DEDD;
+  --accent-color-neutral: #A5B6B7;
+
+  --accent-text: #8BBCBE;
+  --strong-text: #D9E8E7;
+  --line-rgb: 170, 205, 206;
+  --hover-surface: rgba(255, 255, 255, 0.04);
+  --btn-dark-bg: #4A7C7E;
+  --btn-dark-bg-hover: #35686B;
+  --step-dark: #35686B;
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 20px 40px rgba(0, 0, 0, 0.45);
 }
 
 *,
@@ -61,7 +96,7 @@ body {
 
 body {
   margin: 0;
-  background-color: #FFFFFF;
+  background-color: var(--page-background);
 }
 
 h1, h2, h3, h4 {
@@ -150,7 +185,7 @@ html.custom-scrollbar::-webkit-scrollbar {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--primary-color-header);
+  color: var(--accent-text);
   margin-bottom: 14px;
 }
 
@@ -194,16 +229,43 @@ html.custom-scrollbar::-webkit-scrollbar {
 }
 
 .btn-dark {
-  background-color: var(--primary-color-deep);
+  background-color: var(--btn-dark-bg);
   color: #FFFFFF;
 }
 
 .btn-dark:hover {
-  background-color: var(--primary-color-header);
+  background-color: var(--btn-dark-bg-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ---------- Theme splash (see src/lib/themeSplash.ts) ---------- */
+/* Only the splash moves: no default cross-fade between the old and new page */
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-new(theme-splash-teal),
+::view-transition-new(theme-splash-orange) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* The coloured rims and droplets; these only exist during the splash */
+.theme-splash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.theme-splash-teal {
+  view-transition-name: theme-splash-teal;
+  background: var(--primary-color-main);
+}
+
+.theme-splash-orange {
+  view-transition-name: theme-splash-orange;
+  background: var(--secondary-color-highligts);
 }
