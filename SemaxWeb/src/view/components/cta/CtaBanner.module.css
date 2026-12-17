@@ -1,19 +1,12 @@
 .banner {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: clamp(32px, 5vw, 64px);
     padding: clamp(32px, 6vw, 64px);
     border-radius: var(--radius-lg);
     background: var(--primary-color-deep);
     color: #FFFFFF;
-}
-
-.content {
-    position: relative;
-    max-width: 620px;
 }
 
 .title {
@@ -22,19 +15,25 @@
 }
 
 .text {
-    margin: 0;
+    margin: 0 0 16px;
     color: rgba(255, 255, 255, 0.8);
     font-size: 1.1rem;
 }
 
-.banner :global(.btn) {
-    position: relative;
-    flex-shrink: 0;
+.text a {
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .banner {
-        flex-direction: column;
-        align-items: flex-start;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .banner {
+        padding: 32px 16px 16px;
     }
 }

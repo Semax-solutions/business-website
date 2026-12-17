@@ -11,7 +11,7 @@ const links = [
     { path: '/home#services', label: 'Services' },
     { path: '/products', label: 'Products' },
     { path: '/home#about', label: 'About' },
-    { path: '/home#footer-contact', label: 'Contact' },
+    { path: '/home#contact', label: 'Contact' },
 ];
 
 const Header = () => {

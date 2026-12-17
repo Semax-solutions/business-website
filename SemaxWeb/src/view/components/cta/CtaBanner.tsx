@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from '../icons/Icons';
+import ContactForm from '../form/ContactForm';
 import classes from './CtaBanner.module.css';
 
 interface CtaBannerProps {
@@ -6,17 +6,19 @@ interface CtaBannerProps {
     text: string;
 }
 
+/** Contact section at the bottom of every page. */
 const CtaBanner = ({ title, text }: CtaBannerProps) => (
-    <section className="section">
+    <section id="contact" className="section">
         <div className="wrap">
             <div className={classes.banner} data-reveal>
                 <div className={classes.content}>
                     <h2 className={classes.title}>{title}</h2>
                     <p className={classes.text}>{text}</p>
+                    <p className={classes.text}>
+                        Prefer email? <a href="mailto:info@semaxsolutions.nl">info@semaxsolutions.nl</a>
+                    </p>
                 </div>
-                <a className="btn btn-primary" href="mailto:info@semaxsolutions.nl">
-                    Get in touch <ArrowRightIcon />
-                </a>
+                <ContactForm />
             </div>
         </div>
     </section>

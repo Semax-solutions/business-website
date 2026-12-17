@@ -1,0 +1,93 @@
+.form, .sent {
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: var(--radius-lg);
+    background: var(--accent-color-clean);
+    color: var(--secondary-color-text);
+}
+
+.form {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 16px;
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    min-width: 0;
+}
+
+.field label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--h-color);
+}
+
+.field label span {
+    font-weight: 400;
+    color: var(--accent-color-neutral);
+}
+
+.field input, .field select, .field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid rgba(var(--line-rgb), 0.5);
+    border-radius: var(--radius-sm);
+    background: var(--page-background);
+    color: var(--h-color);
+    font: inherit; /* 16px, so iOS doesn't zoom in on focus */
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field ::placeholder {
+    color: var(--accent-color-neutral);
+    opacity: 1;
+}
+
+.form button {
+    font-family: inherit;
+}
+
+.form button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.trap {
+    position: absolute;
+    left: -9999px;
+}
+
+.error {
+    margin: 16px 0 0;
+    color: var(--h-color);
+}
+
+.error a {
+    text-decoration: underline;
+}
+
+.sent h3 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+}
+
+.sent p {
+    margin: 0;
+}
+
+@media (max-width: 560px) {
+    .form {
+        grid-template-columns: 1fr;
+    }
+}
